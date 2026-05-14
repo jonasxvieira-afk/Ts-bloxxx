@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS Blox • Contas Premium Blox Fruits</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap');
+
+        :root { --neon-blue: #00f0ff; --neon-green: #00ff88; }
+        body { font-family: 'Inter', sans-serif; background: black; color: white; overflow-x: hidden; }
+        .logo-font { font-family: 'Press Start 2P', sans-serif; }
+        
+        /* Estilo da Home */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.9)),
+            url('https://images.unsplash.com/photo-1616588587683-2d8c0f8c5e6f?auto=format&fit=crop&q=80') center/cover;
+        }
+
+        .neon-text { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+        .card-glass { background: rgba(15, 15, 15, 0.9); border: 1px solid #333; backdrop-filter: blur(10px); transition: 0.4s; }
+        .card-glass:hover { border-color: var(--neon-blue); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,240,255,0.1); }
+
+        /* Modais */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-overlay.active { display: flex; }
+
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 border-b border-zinc-800 bg-black/80 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <i class="fa-solid fa-dragon text-2xl text-cyan-400"></i>
+                <h1 class="logo-font text-xl neon-text">TS BLOX</h1>
+            </div>
+            <div id="nav-user-info" class="flex items-center gap-4">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- PÁGINA 1: INICIAL (HOME) -->
+    <section id="home-page" class="hero-bg min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-block border border-cyan-400 p-4 rounded-2xl mb-6">
+                <p class="text-cyan-400 tracking-[5px] text-xs font-bold uppercase">Melhor Loja de 2026</p>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                SUA CONTA <span class="text-cyan-400 neon-text">LENDÁRIA</span> ESTÁ AQUI
+            </h1>
+            <p class="text-zinc-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                Entrega automática via e-mail e no painel do site imediatamente após o pagamento via Pix ou Cartão.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showPage('shop')" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-10 py-4 rounded-xl text-lg transition-all">
+                    ENTRAR NA LOJA
+                </button>
+                <a href="#benefits" class="border border-zinc-700 hover:border-white px-10 py-4 rounded-xl text-lg transition-all">
+                    SAIBA MAIS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA 2: OFERTAS (SHOP) -->
+    <section id="shop-page" class="hidden-section min-h-screen bg-zinc-950 pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl font-bold mb-2">Ofertas de <span class="text-cyan-400">Compra</span></h2>
+                    <p class="text-zinc-500">Escolha o seu pacote e receba agora mesmo.</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="bg-zinc-900 px-4 py-2 rounded-lg text-xs border border-zinc-800"><i class="fa-solid fa-bolt text-yellow-400 mr-2"></i> Entrega Instantânea</span>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+                <!-- Gerado via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE LOGIN (GMAIL) -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="card-glass p-8 rounded-3xl w-full max-w-md mx-4">
+            <div class="text-center mb-8">
+                <i class="fa-solid fa-envelope-open-text text-5xl text-cyan-400 mb-4"></i>
+                <h3 class="text-2xl font-bold">Identifique-se</h3>
+                <p class="text-zinc-500 text-sm mt-2">Para onde devemos enviar os dados da sua conta?</p>
+            </div>
+            <div class="space-y-4">
+                <input type="email" id="email-input" placeholder="seu-gmail@gmail.com" 
+                class="w-full bg-black border border-zinc-700 p-4 rounded-xl focus:border-cyan-500 outline-none transition-all">
+                <button onclick="handleLogin()" class="w-full bg-cyan-500 text-black font-bold py-4 rounded-xl hover:bg-cyan-400 transition-all">
+                    SALVAR E CONTINUAR
+                </button>
+                <button onclick="closeModal('login-modal')" class="w-full text-zinc-500 text-sm">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PAGAMENTO -->
+    <div id="payment-modal" class="modal-overlay">
+        <div class="card-glass p-8 rounded-3xl w-full max-w-md mx-4">
+            <h3 class="text-xl font-bold mb-1">Finalizar Compra</h3>
+            <p id="selected-product-name" class="text-cyan-400 font-bold mb-6"></p>
+            
+            <div class="space-y-3">
+                <p class="text-xs text-zinc-500 uppercase font-bold tracking-widest">Escolha o Método</p>
+                
+                <button onclick="confirmPurchase('PIX')" class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-emerald-500 group transition-all">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-pix text-emerald-400 text-xl"></i>
+                        <div class="text-left">
+                            <p class="font-bold">Pix</p>
+                            <p class="text-[10px] text-zinc-500">Aprovação em segundos</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-zinc-700 group-hover:text-white"></i>
+                </button>
+
+                <button onclick="confirmPurchase('CARTÃO')" class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-blue-500 group transition-all">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-credit-card text-blue-400 text-xl"></i>
+                        <div class="text-left">
+                            <p class="font-bold">Cartão de Crédito/Débito</p>
+                            <p class="text-[10px] text-zinc-500">Até 12x no Crédito</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-zinc-700 group-hover:text-white"></i>
+                </button>
+            </div>
+
+            <div class="mt-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
+                <p class="text-[11px] text-emerald-400 text-center uppercase font-bold">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Compra Segura & Entrega Imediata
+                </p>
+            </div>
+            
+            <button onclick="closeModal('payment-modal')" class="w-full mt-4 text-zinc-500 text-sm">Voltar</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE FUNCIONAMENTO -->
+    <script>
+        const products = [
+            { id: 1, name: "Level 2800 • Kitsune + Leopard", price: "289,90", image: "https://staticg.sportskeeda.com/editor/2024/01/90f69-17066224001983-1920.jpg", tag: "Mais Vendida" },
+            { id: 2, name: "PvP God • Dough Permanent", price: "199,90", image: "https://images5.alphacoders.com/133/1338707.jpeg", tag: "Foco PvP" },
+            { id: 3, name: "Full Gamepass + Dragon", price: "229,90", image: "https://wallpapers.com/images/featured/blox-fruits-pictures-0x10vy46v0x8f7c9.jpg", tag: "Full Acesso" }
+        ];
+
+        let currentUserEmail = localStorage.getItem('tsblox_email');
+        let productToBuy = null;
+
+        // Gerenciador de Páginas
+        function showPage(pageId) {
+            document.getElementById('home-page').classList.add('hidden-section');
+            document.getElementById('shop-page').classList.add('hidden-section');
+            document.getElementById(`${pageId}-page`).classList.remove('hidden-section');
+            window.scrollTo(0,0);
+            updateNav();
+        }
+
+        // Gerenciador de Modais
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // Lógica de Login
+        function handleLogin() {
+            const email = document.getElementById('email-input').value;
+            if (email.includes('@') && email.includes('.')) {
+                localStorage.setItem('tsblox_email', email);
+                currentUserEmail = email;
+                closeModal('login-modal');
+                updateNav();
+                if(productToBuy) openPayment(productToBuy);
+            } else {
+                alert('Por favor, insira um Gmail válido.');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('tsblox_email');
+            currentUserEmail = null;
+            updateNav();
+        }
+
+        // Atualiza a barra de navegação
+        function updateNav() {
+            const navArea = document.getElementById('nav-user-info');
+            if (currentUserEmail) {
+                navArea.innerHTML = `
+                    <div class="hidden md:block text-right">
+                        <p class="text-[10px] text-zinc-500 uppercase font-bold">Conectado como</p>
+                        <p class="text-xs text-cyan-400 font-medium">${currentUserEmail}</p>
+                    </div>
+                    <button onclick="logout()" class="text-zinc-500 hover:text-red-500 transition"><i class="fa-solid fa-right-from-bracket"></i></button>
+                `;
+            } else {
+                navArea.innerHTML = `
+                    <button onclick="openModal('login-modal')" class="bg-white text-black px-5 py-2 rounded-lg font-bold text-sm hover:bg-cyan-400 transition">ENTRAR</button>
+                `;
+            }
+        }
+
+        // Lógica de Venda
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="card-glass rounded-3xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase italic">${p.tag}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4">${p.name}</h3>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-zinc-500 text-xs uppercase font-bold tracking-tighter">Preço Único</p>
+                                <p class="text-2xl font-bold text-emerald-400">R$ ${p.price}</p>
+                            </div>
+                            <button onclick="startPurchase(${p.id})" class="bg-white text-black font-bold px-6 py-3 rounded-xl hover:bg-cyan-400 transition-colors">COMPRAR</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startPurchase(id) {
+            const product = products.find(p => p.id === id);
+            productToBuy = product;
+            
+            if (!currentUserEmail) {
+                openModal('login-modal');
+            } else {
+                openPayment(product);
+            }
+        }
+
+        function openPayment(product) {
+            document.getElementById('selected-product-name').innerText = product.name;
+            openModal('payment-modal');
+        }
+
+        function confirmPurchase(method) {
+            closeModal('payment-modal');
+            alert(`Aguardando pagamento via ${method}...\n\nAssim que o sistema detectar o pagamento, os dados da conta aparecerão aqui na tela e serão enviados para ${currentUserEmail}.`);
+            
+            // Simulação de confirmação em 3 segundos
+            setTimeout(() => {
+                alert("PAGAMENTO CONFIRMADO!\n\nCONTA: User_Exemplo123\nSENHA: SenhaSegura321\n\nEstes dados também foram enviados para seu Gmail.");
+            }, 3000);
+        }
+
+        // Inicialização
+        window.onload = () => {
+            renderProducts();
+            updateNav();
+        };
+    </script>
+
+</body>
+</html>
