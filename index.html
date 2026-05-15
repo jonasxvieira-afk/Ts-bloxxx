@@ -1,493 +1,72 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TS Blox - Loja de Contas Blox Fruits</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<p>
+Melhor loja que já comprei.
+</p>
+</div>
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-body{
-    background:#050816;
-    color:white;
-    overflow-x:hidden;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body::before{
-    content:'';
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:radial-gradient(circle at top,#0d6efd33,transparent 50%);
-    z-index:-1;
-}
-
-header{
-    position:fixed;
-    top:0;
-    width:100%;
-    padding:20px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:rgba(0,0,0,0.4);
-    backdrop-filter:blur(10px);
-    z-index:1000;
-    border-bottom:1px solid rgba(255,255,255,0.1);
-}
-
-.logo{
-    font-size:32px;
-    font-weight:700;
-}
-
-.logo span{
-    color:#0d6efd;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:25px;
-    transition:0.3s;
-    font-weight:500;
-}
-
-nav a:hover{
-    color:#0d6efd;
-}
-
-.hero{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:120px 8% 50px;
-    background:url('https://images.alphacoders.com/132/1322308.jpeg') center/cover;
-    position:relative;
-}
-
-.hero::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,0.7);
-}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-    animation:fadeUp 1.2s ease;
-}
-
-.hero h1{
-    font-size:65px;
-    margin-bottom:20px;
-}
-
-.hero h1 span{
-    color:#0d6efd;
-}
-
-.hero p{
-    font-size:20px;
-    max-width:700px;
-    margin:auto;
-    margin-bottom:35px;
-    color:#ccc;
-}
-
-.btn{
-    display:inline-block;
-    padding:15px 35px;
-    border-radius:12px;
-    background:#0d6efd;
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    transition:0.3s;
-    box-shadow:0 0 25px #0d6efd55;
-}
-
-.btn:hover{
-    transform:translateY(-5px) scale(1.03);
-    box-shadow:0 0 35px #0d6efd;
-}
-
-section{
-    padding:90px 8%;
-}
-
-.section-title{
-    text-align:center;
-    font-size:42px;
-    margin-bottom:50px;
-}
-
-.section-title span{
-    color:#0d6efd;
-}
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
-}
-
-.card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.1);
-    border-radius:20px;
-    overflow:hidden;
-    transition:0.4s;
-    backdrop-filter:blur(10px);
-    position:relative;
-}
-
-.card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 0 35px rgba(13,110,253,0.4);
-}
-
-.card img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-}
-
-.card-content{
-    padding:20px;
-}
-
-.card h3{
-    margin-bottom:10px;
-    font-size:25px;
-}
-
-.price{
-    color:#0d6efd;
-    font-size:28px;
-    font-weight:700;
-    margin:15px 0;
-}
-
-.features{
-    list-style:none;
-    margin-bottom:20px;
-}
-
-.features li{
-    margin-bottom:10px;
-    color:#ccc;
-}
-
-.buy-btn{
-    width:100%;
-    border:none;
-    padding:15px;
-    border-radius:12px;
-    background:#0d6efd;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.buy-btn:hover{
-    background:#0056d6;
-}
-
-.discord{
-    text-align:center;
-    background:linear-gradient(135deg,#0d6efd,#091f44);
-    border-radius:30px;
-    padding:70px 30px;
-}
-
-.discord h2{
-    font-size:45px;
-    margin-bottom:20px;
-}
-
-.discord p{
-    margin-bottom:30px;
-    color:#ddd;
-}
-
-footer{
-    padding:30px;
-    text-align:center;
-    border-top:1px solid rgba(255,255,255,0.1);
-    color:#888;
-}
-
-.floating{
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    z-index:1000;
-}
-
-.floating a{
-    width:65px;
-    height:65px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#5865F2;
-    border-radius:50%;
-    color:white;
-    font-size:30px;
-    text-decoration:none;
-    box-shadow:0 0 20px rgba(88,101,242,0.7);
-    transition:0.3s;
-}
-
-.floating a:hover{
-    transform:scale(1.1);
-}
-
-.reviews{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-.review{
-    background:rgba(255,255,255,0.05);
-    padding:25px;
-    border-radius:20px;
-    border:1px solid rgba(255,255,255,0.08);
-}
-
-.review h4{
-    color:#0d6efd;
-    margin-bottom:10px;
-}
-
-.review p{
-    color:#ccc;
-}
-
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(40px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-@media(max-width:768px){
-    .hero h1{
-        font-size:42px;
-    }
-
-    nav{
-        display:none;
-    }
-
-    .section-title{
-        font-size:34px;
-    }
-
-    .discord h2{
-        font-size:32px;
-    }
-}
-</style>
-</head>
-<body>
-
-<header>
-    <div class="logo">TS <span>Blox</span></div>
-
-    <nav>
-        <a href="#inicio">Início</a>
-        <a href="#contas">Contas</a>
-        <a href="#avaliacoes">Avaliações</a>
-        <a href="#discord">Discord</a>
-    </nav>
-</header>
-
-<section class="hero" id="inicio">
-    <div class="hero-content">
-        <h1>As Melhores Contas de <span>Blox Fruits</span></h1>
-        <p>
-            Contas level max, frutas raras, gamepasses e muito mais.
-            Compra rápida, segura e automática.
-        </p>
-
-        <a href="#contas" class="btn">
-            Ver Ofertas
-        </a>
-    </div>
+<div class="review">
+<h4>@MaxLevel</h4>
+<p>
+Suporte muito bom e entrega rápida.
+</p>
+</div>
+</div>
 </section>
 
-<section id="contas">
-    <h2 class="section-title">Contas <span>Disponíveis</span></h2>
+<section id="suporte">
+<div class="support">
+<h2>Central de Suporte</h2>
 
-    <div class="cards">
+<p>
+Nossa equipe está pronta para ajudar você.
+</p>
 
-        <div class="card">
-            <img src="https://tr.rbxcdn.com/180DAY-5d4e6f41db8ddf52a8dd0c1ecb2d5e65/768/432/Image/Webp/noFilter" alt="Conta">
+<div class="support-box">
 
-            <div class="card-content">
-                <h3>Conta MAX V4</h3>
+<div class="support-card">
+<i class="fab fa-discord"></i>
+<h3>Discord Oficial</h3>
+<p>
+Entre em nosso servidor.
+</p>
+<br>
+<a href="https://discord.gg/De9Y3EVqR" target="_blank" class="btn">
+Entrar
+</a>
+</div>
 
-                <ul class="features">
-                    <li>✔ Level 2800</li>
-                    <li>✔ Frutas Permanentes</li>
-                    <li>✔ CDK + Soul Guitar</li>
-                    <li>✔ Full Gamepasses</li>
-                </ul>
+<div class="support-card">
+<i class="fab fa-whatsapp"></i>
+<h3>WhatsApp</h3>
+<p>
+Adicione o número da equipe depois.
+</p>
+<br>
+<a href="https://wa.me/5511999999999" target="_blank" class="btn">
+Suporte
+</a>
+</div>
 
-                <div class="price">R$ 49,90</div>
-
-                <button class="buy-btn" onclick="comprar('Conta MAX V4')">
-                    Comprar Agora
-                </button>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.alphacoders.com/132/1322308.jpeg" alt="Conta">
-
-            <div class="card-content">
-                <h3>Conta GOD PvP</h3>
-
-                <ul class="features">
-                    <li>✔ Full Haki</li>
-                    <li>✔ Dark Blade</li>
-                    <li>✔ Builds PvP</li>
-                    <li>✔ Bounty Alta</li>
-                </ul>
-
-                <div class="price">R$ 79,90</div>
-
-                <button class="buy-btn" onclick="comprar('Conta GOD PvP')">
-                    Comprar Agora
-                </button>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://wallpapers.com/images/featured/blox-fruits-pictures-zm1oa0yz1pp2z5xt.jpg" alt="Conta">
-
-            <div class="card-content">
-                <h3>Conta Ultra Rare</h3>
-
-                <ul class="features">
-                    <li>✔ Kitsune</li>
-                    <li>✔ Dragon</li>
-                    <li>✔ Leviathan</li>
-                    <li>✔ Todas Raças</li>
-                </ul>
-
-                <div class="price">R$ 129,90</div>
-
-                <button class="buy-btn" onclick="comprar('Conta Ultra Rare')">
-                    Comprar Agora
-                </button>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<section id="avaliacoes">
-    <h2 class="section-title">Feedbacks dos <span>Clientes</span></h2>
-
-    <div class="reviews">
-
-        <div class="review">
-            <h4>@PlayerBR</h4>
-            <p>
-                Entrega muito rápida, conta veio exatamente como no anúncio.
-            </p>
-        </div>
-
-        <div class="review">
-            <h4>@PvPGod</h4>
-            <p>
-                Melhor loja de Blox Fruits que já comprei.
-            </p>
-        </div>
-
-        <div class="review">
-            <h4>@KitsuneUser</h4>
-            <p>
-                Atendimento excelente e contas muito fortes.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<section id="discord">
-    <div class="discord">
-        <h2>Entre no Discord da TS Blox</h2>
-
-        <p>
-            Promoções exclusivas, sorteios e suporte rápido.
-        </p>
-
-        <a href="https://discord.gg/De9Y3EVqR" target="_blank" class="btn">
-            Entrar no Discord
-        </a>
-    </div>
+</div>
+</div>
 </section>
 
 <footer>
-    © 2026 TS Blox - Todos os direitos reservados.
+© 2026 TS Blox - Todos os direitos reservados.
 </footer>
 
-<div class="floating">
-    <a href="https://discord.gg/De9Y3EVqR" target="_blank">
-        <i class="fab fa-discord"></i>
-    </a>
-</div>
+<a class="float-discord" href="https://discord.gg/De9Y3EVqR" target="_blank">
+<i class="fab fa-discord"></i>
+</a>
+
+<a class="float-whatsapp" href="https://wa.me/5511999999999" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
 
 <script>
-function comprar(produto){
-    alert(
-        'Você escolheu: ' + produto + '\n\n' +
-        'Configure seu link de pagamento no código.\n\n' +
-        'Exemplo Mercado Pago ou Pix.'
-    );
-
-    window.open('https://discord.gg/De9Y3EVqR', '_blank');
+function comprar(){
+window.open('https://discord.gg/De9Y3EVqR','_blank');
 }
-
-window.addEventListener('scroll',()=>{
-    const cards=document.querySelectorAll('.card');
-
-    cards.forEach(card=>{
-        const position=card.getBoundingClientRect().top;
-
-        if(position < window.innerHeight - 100){
-            card.style.opacity='1';
-            card.style.transform='translateY(0px)';
-        }
-    })
-})
 </script>
 
 </body>
